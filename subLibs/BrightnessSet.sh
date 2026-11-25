@@ -1,0 +1,3 @@
+#
+
+brightnessctl set $1

@@ -11,6 +11,9 @@ while [ $i -lt $argCount ]; do
     if [ "${args[i]}" = "-lc" ]; then
         source "$LIBFOLDER/LineCounter.sh" "${args[i+1]}"
         i=$((i + 1))
+    elif [ "${args[i]}" = "-bs" ]; then
+        source "$LIBFOLDER/BrightnessSet.sh" "${args[i+1]}"
+        i=$((i + 1))
     else
         echo "Unknown input ${args[i]}"
         exit 1
