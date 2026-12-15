@@ -1,12 +1,18 @@
 #!/bin/bash
 
 LIBFOLDER="$(dirname "$(readlink -f "$0")")/subLibs"
-echo "$LIBFOLDER"
+#echo "$LIBFOLDER"
 
 args=("$@")
 argCount=${#args[@]}
 
 i=0
+
+if [ $argCount -eq 0 ]; then
+    echo "No args were passed."
+    exit 0;
+fi
+
 while [ $i -lt $argCount ]; do
     if [ "${args[i]}" = "-lc" ]; then
         source "$LIBFOLDER/LineCounter.sh" "${args[i+1]}"
