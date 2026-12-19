@@ -4,7 +4,8 @@ folder=$1
 timeLimitSec=$2
 
 killall swaybg 2>/dev/null
-pid="scary val"
+oPid=""
+nPid=""
 
 while [ true ]; do
     # Source - https://stackoverflow.com/a/45955319
@@ -12,12 +13,15 @@ while [ true ]; do
     # Retrieved 2026-12-19, License - CC BY-SA 3.0
 
     file=$(sh -c "cd $folder; shuf -ezn 1 * | xargs -0 -n1 echo") #what the fuck, bash always keeps me guessing how to do shit
-    if [ "$pid" != "scary val" ]; then
-        #echo "KILL"
-        kill $pid
-    fi
+    
     swaybg -m fill -i $folder/$file & 
-    pid=$(pidof swaybg)
+    nPid=$!
+
+    sleep 0.1
+    if [ "$oPid" != "" ]; then
+        kill $oPid
+    fi
+    oPid=$nPid
 
     sleep "$timeLimitSec"
 done
