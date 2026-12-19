@@ -4,7 +4,9 @@ Small library full of scripts that tries to "fill" holes or something in linux t
 
 ## installations
 
-sudo ln -s /home/USER/path/to/cork/cork.sh /usr/local/bin/cork
+sudo ln -s /home/$USER/path/to/cork/cork.sh /usr/local/bin/cork
+
+(sudo ln -s ~/path/to/cork/cork.sh /usr/local/bin/cork)
 
 This will allow you then to call cork from anywhere.
 

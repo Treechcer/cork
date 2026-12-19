@@ -20,6 +20,9 @@ while [ $i -lt $argCount ]; do
     elif [ "${args[i]}" = "-bs" ]; then
         source "$LIBFOLDER/BrightnessSet.sh" "${args[i+1]}"
         i=$((i + 1))
+    elif [ "${args[i]}" = "-nws" ]; then
+        source "$LIBFOLDER/NiriWallpaperSwither.sh" "${args[i+1]}" "${args[i+2]}"
+        i=$((i + 2))
     else
         echo "Unknown input ${args[i]}"
         exit 1
