@@ -1,3 +1,5 @@
+#!/bin/bash
+
 #automatic niri wallpaper switcher through swaybg
 
 folder=$1
@@ -14,10 +16,10 @@ while [ true ]; do
 
     file=$(sh -c "cd $folder; shuf -ezn 1 * | xargs -0 -n1 echo") #what the fuck, bash always keeps me guessing how to do shit
     
-    swaybg -m fill -i $folder/$file & 
+    swaybg -m fill -i "$folder/$file" & 
     nPid=$!
 
-    sleep 0.1
+    sleep 0.5
     if [ "$oPid" != "" ]; then
         kill $oPid
     fi

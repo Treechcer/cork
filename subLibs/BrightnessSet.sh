@@ -1,3 +1,3 @@
-#
+#!/bin/bash
 
 brightnessctl set $1
